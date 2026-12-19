@@ -27,8 +27,9 @@ def draw():
     if count%5 == 0:
          screen.draw.text("BRAVO!!!", (WIDTH/2, 30), color="YELLOW")
 
-    if girl.colliderect(worm):
+    if ouch == True:
         screen.draw.text("OUCH!!!", (WIDTH/2, 30), color="RED")
+
 
 def update():
     global count, ouch
@@ -50,12 +51,13 @@ def update():
     if keyboard.right:
         girl.x += 7
 
-    if girl.colliderect(apple) and apple.y > girl.y - 20:
+    if girl.colliderect(apple):
          count += 1
          apple.pos = (randint(50,750), randint(0,50))
 
     if girl.colliderect(worm):
          ouch = True
          worm.pos = (randint(50,750), 0)
+            
 
 pgzrun.go()
